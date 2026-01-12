@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Control Relés</title>
+
+  <!-- Firebase -->
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+
+</head>
+<body>
+
+<h2>Control de Relés</h2>
+
+<button onclick="setRelay(1,1)">DEV1 ON</button>
+<button onclick="setRelay(1,0)">DEV1 OFF</button><br><br>
+
+<button onclick="setRelay(2,1)">DEV2 ON</button>
+<button onclick="setRelay(2,0)">DEV2 OFF</button><br><br>
+
+<button onclick="setRelay(3,1)">DEV3 ON</button>
+<button onclick="setRelay(3,0)">DEV3 OFF</button><br><br>
+
+<button onclick="setRelay(4,1)">DEV4 ON</button>
+<button onclick="setRelay(4,0)">DEV4 OFF</button>
+
+<script>
+  var firebaseConfig = {
+    apiKey: "TU_API_KEY",
+    authDomain: "TU_PROYECTO.firebaseapp.com",
+    databaseURL: "https://TU_PROYECTO.firebaseio.com",
+    projectId: "TU_PROYECTO"
+  };
+
+  firebase.initializeApp(firebaseConfig);
+  var db = firebase.database();
+
+  function setRelay(dev, val) {
+    db.ref("devices/dev"+dev+"/relay").set(val);
+  }
+</script>
+
+</body>
+</html>
